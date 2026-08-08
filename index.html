@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scheirman CE Internship | PCMC Project</title>
+  <style>
+    :root {
+      --bg-color: #121820;
+      --card-bg: #1e2630;
+      --accent-yellow: #f1c40f;
+      --accent-hover: #d4ac0d;
+      --text-main: #f4f6f7;
+      --text-muted: #a0aab5;
+      --danger: #e74c3c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* --- LOGIN PAGE --- */
+    #login-screen {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(rgba(18, 24, 32, 0.85), rgba(18, 24, 32, 0.85)), 
+                  url('24.jpg') center/cover no-repeat;
+    }
+
+    .login-card {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      width: 100%;
+      max-width: 400px;
+      border-top: 5px solid var(--accent-yellow);
+      text-align: center;
+    }
+
+    .login-card h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .login-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.2rem;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-muted);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #34495e;
+      border-radius: 6px;
+      background-color: #121820;
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: var(--accent-yellow);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 0.8rem;
+      background-color: var(--accent-yellow);
+      color: #121820;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-login:hover {
+      background-color: var(--accent-hover);
+    }
+
+    #error-message {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    /* --- MAIN PORTAL --- */
+    #main-content {
+      display: none;
+      width: 100%;
+      max-width: 1200px;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #2c3e50;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--accent-yellow);
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(241, 196, 15, 0.15);
+      color: var(--accent-yellow);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      border: 1px solid var(--accent-yellow);
+    }
+
+    /* Message Card */
+    .message-card {
+      background: var(--card-bg);
+      padding: 1.8rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--accent-yellow);
+      line-height: 1.6;
+    }
+
+    .message-card h3 {
+      color: var(--accent-yellow);
+      margin-bottom: 0.8rem;
+      font-size: 1.2rem;
+    }
+
+    .message-card p {
+      color: var(--text-main);
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Music Player Controls */
+    .music-container {
+      background: var(--card-bg);
+      padding: 1.2rem 2rem;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+      gap: 1rem;
+    }
+
+    .music-info h3 {
+      font-size: 1.1rem;
+      color: var(--text-main);
+    }
+
+    .music-info p {
+      font-size: 0.85rem;
+      color: var(--accent-yellow);
+    }
+
+    audio {
+      outline: none;
+      border-radius: 30px;
+    }
+
+    /* Moving Image Carousel / Slideshow */
+    .carousel-section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      height: 480px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+      background: #000;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+      transform: scale(1.03);
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      color: #fff;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      border: none;
+      font-size: 1.8rem;
+      padding: 0.8rem 1rem;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: background 0.2s;
+      z-index: 10;
+    }
+
+    .carousel-btn:hover {
+      background: var(--accent-yellow);
+      color: #000;
+    }
+
+    .prev-btn { left: 15px; }
+    .next-btn { right: 15px; }
+
+    /* Photo Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(241, 196, 15, 0.2);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-card .caption {
+      padding: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #2c3e50;
+      width: 100%;
+    }
+
+    /* Modal / Lightbox */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: 8px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 2.5rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .carousel-container { height: 320px; }
+      header h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SECTION -->
+  <div id="login-screen">
+    <div class="login-card">
+      <h2>Padayon, Engineer! 🏗️</h2>
+      <p>Scheirman Construction Consolidated Inc.</p>
+      
+      <form id="login-form">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter username" required>
+        </div>
+        
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter password" required>
+        </div>
+        
+        <button type="submit" class="btn-login">Login</button>
+        <p id="error-message">Invalid Username or Password. Try again!</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN GALLERY CONTENT -->
+  <div id="main-content">
+    <header>
+      <h1>Scheirman Construction Consolidated Inc.</h1>
+      <p>Civil Engineering Internship Memories</p>
+      <span class="badge">📍 Philippine Children's Medical Center (PCMC) Project</span>
+    </header>
+
+    <!-- Message Section -->
+    <div class="message-card">
+      <h3>👷 In the Works & On the Field: Message to Fellow Interns</h3>
+      <p>To my fellow CE interns at Scheirman Construction, working on the <strong>Philippine Children's Medical Center (PCMC) Project</strong> has been an unforgettable experience. From site inspections and rebar checks to learning operations alongside our mentors, every moment taught us what it truly means to build for the future.</p>
+      <p>Thank you for all the shared laughs, hard work under the sun, and constant team support. Here’s to building strong foundations—both in engineering and in friendship!</p>
+    </div>
+
+    <!-- Music Player Section -->
+    <div class="music-container">
+      <div class="music-info">
+        <h3>🎵 Now Playing: Orasa</h3>
+        <p>Artist: Dilaw</p>
+      </div>
+      <audio id="audio-player" controls autoplay loop>
+        <source src="orasa-dilaw.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+    <!-- Moving Photos / Carousel Feature -->
+    <div class="carousel-section">
+      <div class="section-title">
+        🎞️ Site Memories Slideshow
+      </div>
+      <div class="carousel-container">
+        <button class="carousel-btn prev-btn" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="carousel-btn next-btn" onclick="changeSlide(1)">&#10095;</button>
+
+        <div class="carousel-slide active">
+          <img src="25.jpg" alt="Memory photo 25">
+          <div class="carousel-caption">Safety First on Site 🥽</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="24.jpg" alt="Memory photo 24">
+          <div class="carousel-caption">PCMC Site Overview & High-Rise Inspection 🏢</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="22.jpg" alt="Memory photo 22">
+          <div class="carousel-caption">Excavator Earthwork Operations 🚜</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="21.jpg" alt="Memory photo 21">
+          <div class="carousel-caption">Future Civil Engineers Assembled 👷‍♂️</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="19.jpg" alt="Memory photo 19">
+          <div class="carousel-caption">Foundation Site Inspection 🏗️</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="18.jpg" alt="Memory photo 18">
+          <div class="carousel-caption">Sunset View with the PCMC Team 🌅</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Static Photo Grid -->
+    <div class="section-title">
+      📸 Photo Gallery
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-card" onclick="openModal('25.jpg')">
+        <img src="25.jpg" alt="Memory photo 25">
+        <div class="caption">Safety Gear Check 🥽</div>
+      </div>
+      <div class="gallery-card" onclick="openModal('24.jpg')">
+        <img src="24.jpg" alt="Memory photo 24">
+        <div class="caption">High-Rise PCMC Site 🏢</div>
+      </div>
+      <div class="gallery-card" onclick="openModal('22.jpg')">
+        <img src="22.jpg" alt="Memory photo 22">
+        <div class="caption">Heavy Machinery Inspection 🚜</div>
+      </div>
+      <div class="gallery-card" onclick="openModal('21.jpg')">
+        <img src="21.jpg" alt="Memory photo 21">
+        <div class="caption">Interns Duty Squad 👷‍♂️</div>
+      </div>
+      <div class="gallery-card" onclick="openModal('20.jpg')">
+        <img src="20.jpg" alt="Memory photo 20">
+        <div class="caption">Site Survey & Operations 📋</div>
+      </div>
+      <div class="gallery-card" onclick="openModal('19.jpg')">
+        <img src="19.jpg" alt="Memory photo 19">
+        <div class="caption">Earthworks Ground Check 🏗️</div>
+      </div>
+      <div class="gallery-card" onclick="openModal('18.jpg')">
+        <img src="18.jpg" alt="Memory photo 18">
+        <div class="caption">PCMC Batch Group Photo 🌅</div>
+      </div>
+      <div class="gallery-card" onclick="openModal('17.jpg')">
+        <img src="17.jpg" alt="Memory photo 17">
+        <div class="caption">Office Field Break ✌️</div>
+      </div>
+      <div class="gallery-card" onclick="openModal('16.jpg')">
+        <img src="16.jpg" alt="Memory photo 16">
+        <div class="caption">Concrete Pouring Lineup 🚛</div>
+      </div>
+      <div class="gallery-card" onclick="openModal('15.jpg')">
+        <img src="15.jpg" alt="Memory photo 15">
+        <div class="caption">Scheirman Intern Family 📸</div>
+      </div>
+    </div>
+
+    <footer>
+      Padayon Engineers! | Scheirman Construction Consolidated Inc. (PCMC Project)
+    </footer>
+  </div>
+
+  <!-- Modal / Lightbox -->
+  <div id="image-modal" class="modal" onclick="closeModal()">
+    <span class="close-btn">&times;</span>
+    <img id="modal-img" src="" alt="Enlarged View">
+  </div>
+
+  <script>
+    // Login Verification Logic
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const errorMsg = document.getElementById('error-message');
+
+      if (user === 'padayonengineer' && pass === 'mabaitsitheo') {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        
+        // Autoplay background music
+        const audio = document.getElementById('audio-player');
+        audio.play().catch(err => console.log('Autoplay blocked by browser:', err));
+
+        // Start automatic image moving feature
+        startCarouselAutoPlay();
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    });
+
+    // Carousel / Moving Photos Logic
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    let slideInterval;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === index) {
+          slide.classList.add('active');
+        }
+      });
+    }
+
+    function changeSlide(direction) {
+      currentSlide = (currentSlide + direction + slides.length) % slides.length;
+      showSlide(currentSlide);
+      resetCarouselAutoPlay();
+    }
+
+    function startCarouselAutoPlay() {
+      slideInterval = setInterval(() => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      }, 3500); // Transitions every 3.5 seconds
+    }
+
+    function resetCarouselAutoPlay() {
+      clearInterval(slideInterval);
+      startCarouselAutoPlay();
+    }
+
+    // Lightbox Modal Logic
+    function openModal(imgSrc) {
+      const modal = document.getElementById('image-modal');
+      const modalImg = document.getElementById('modal-img');
+      modal.style.display = 'flex';
+      modalImg.src = imgSrc;
+    }
+
+    function closeModal() {
+      document.getElementById('image-modal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
